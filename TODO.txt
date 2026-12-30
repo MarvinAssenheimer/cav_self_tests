@@ -1,0 +1,4 @@
+CHANGE XML DESCRIPTION
+
+1. Slimdown Jonis Testercomponent
+2. write dummy test and try to get it to FAIL and PASS

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="3">
+
+    <name>cav_self_test_sandbox</name>
+    <version>0.0.1</version>
+    
+	<depend>autoware_self_test_types</depend>
+    <depend>autoware_planning_msgs</depend>
+    <depend>autoware_perception_msgs</depend>
+	<depend>autoware_self_test_infrastructure</depend>
+	
+    <description>
+        Sandbox for developing CAV self-testing components.
+    </description>
+
+    <maintainer email="mn.assenheimer@t-online.de">Developer</maintainer>
+    <license>Apache-2.0</license>
+
+    <buildtool_depend>ament_cmake</buildtool_depend>
+
+    <export>
+        <build_type>ament_cmake</build_type>
+    </export>
+
+</package>
