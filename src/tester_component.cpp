@@ -359,7 +359,7 @@ types::TestResult TesterComponent::test_CAV_object_localisation_offset_Recive()
   while (std::chrono::steady_clock::now() < deadline) {
     const auto received = cav_testable_.get_received_test_object();
     const std::chrono::duration<double> since_send = std::chrono::steady_clock::now() - sent_at;
-    if (received && received->age_sec < since_send.count()) {  // keine alte Antwort
+    if (received && received->age_sec < since_send.count()) {
       response = received;
       break;
     }
@@ -374,6 +374,20 @@ types::TestResult TesterComponent::test_CAV_object_localisation_offset_Recive()
   // 4. COMPARE Postion and Orientation IF within tolerance: PASS, ELSE: FAIL
   const double offset = std::hypot(response->pose.x - perceived->x, response->pose.y - perceived->y);
   const double yaw_error = std::abs(std::remainder(response->pose.yaw - perceived->yaw, 2.0 * M_PI));
+
+  if (offset > 1.0) {
+    return fail_result({
+      {"reason",
+        "Spatial offset to large" + std::to_string(offset)}});
+  }
+
+  const double yaw_error_deg = yaw_error * 180.0 / M_PI;  // 0 bis 180
+  if (yaw_error_deg > 20.0) {
+    return fail_result({
+      {"reason",
+        "Yaw offset to large" + std::to_string(yaw_error)}});
+  }
+  
 
     return pass_result();
 }
